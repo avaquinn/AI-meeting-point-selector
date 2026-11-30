@@ -175,7 +175,7 @@ The search behavior can be adjusted using the following parameters:
 | `total_weight` | `1.0` | Weight applied to cumulative travel time |
 | `fairness_weight` | `0.7` | Weight applied to travel-time MAD |
 | `worst_weight` | `0.3` | Weight applied to the longest travel time |
-| `max_evaluations` | `5` (web app) | Maximum candidates evaluated using actual routing data |
+| `max_evaluations` | `10` (web app) | Maximum candidates evaluated using actual routing data |
 | `max_results` | `10` | Maximum venues requested from Places API |
 
 These parameters can be adjusted in `app.py` and passed to the search function.
