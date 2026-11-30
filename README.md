@@ -11,7 +11,7 @@ The goal is to minimize total group travel time while keeping individual travel 
 We use the following weighted objective function:
 
 ```text
-J = T + α(N × MAD) + β(N × M)
+J = αT + β(N × MAD) + γ(N × M)
 ```
 
 Where:
@@ -21,8 +21,9 @@ Where:
 - **N** = Number of participants
 - **MAD** = Mean Absolute Deviation of travel times
 - **M** = Maximum individual travel time
-- **α** = Weight controlling travel-time fairness
-- **β** = Weight penalizing the longest travel time
+- - **α** = Weight controlling total-time fairness
+- **β** = Weight controlling travel-time fairness
+- **γ** = Weight penalizing the longest travel time
 
 The algorithm uses **greedy best-first search** to prioritize candidate meeting locations based on their estimated weighted cost.
 
