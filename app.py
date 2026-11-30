@@ -62,6 +62,51 @@ HTML = """
             <label>Search query</label>
             <input name="query" value="{{ query }}" required>
 
+
+
+<label>
+    Total Travel Time Weight (α):
+    <span id="total-value">{{ total_weight }}</span>
+</label>
+<input
+    type="range"
+    name="total_weight"
+    min="0"
+    max="2"
+    step="0.1"
+    value="{{ total_weight }}"
+    oninput="document.getElementById('total-value').textContent = this.value"
+>
+
+<label>
+    Fairness Weight (β):
+    <span id="fairness-value">{{ fairness_weight }}</span>
+</label>
+<input
+    type="range"
+    name="fairness_weight"
+    id="fairness"
+    min="0"
+    max="2"
+    step="0.1"
+    value="{{ fairness_weight }}"
+    oninput="document.getElementById('fairness-value').textContent = this.value"
+>
+
+<label>
+    Worst-Case Weight (γ):
+    <span id="worst-value">{{ worst_weight }}</span>
+</label>
+<input
+    type="range"
+    name="worst_weight"
+    id="worst"
+    min="0"
+    max="2"
+    step="0.1"
+    value="{{ worst_weight }}"
+    oninput="document.getElementById('worst-value').textContent = this.value"
+>
             <button type="submit">Find Meeting Point</button>
         </form>
     </div>
@@ -124,10 +169,25 @@ def index():
 
     origin_text = ""
     query = "coffee shops"
+    total_weight = 1.0
+    fairness_weight = 0.7
+    worst_weight = 0.3
 
     if request.method == "POST":
         origin_text = request.form.get("origins", "")
         query = request.form.get("query", "").strip()
+        
+        total_weight = float(
+            request.form.get("total_weight", 1.0)
+        )
+
+        fairness_weight = float(
+            request.form.get("fairness_weight", 0.7)
+        )
+
+        worst_weight = float(
+            request.form.get("worst_weight", 0.3)
+        )
 
         addresses = [
             address.strip()
@@ -163,9 +223,10 @@ def index():
                 origins=origins,
                 candidates=candidates,
                 get_routes=get_routes,
-                fairness_weight=0.7,
-                worst_weight=0.3,
-                max_evaluations=5,
+                total_weight=total_weight,
+                fairness_weight=fairness_weight,
+                worst_weight=worst_weight,
+                max_evaluations=10,
             )
 
             if result is None:
@@ -186,6 +247,9 @@ def index():
         travels=travels,
         origin_text=origin_text,
         query=query,
+        total_weight=total_weight,
+        fairness_weight=fairness_weight,
+        worst_weight=worst_weight,
     )
 
 

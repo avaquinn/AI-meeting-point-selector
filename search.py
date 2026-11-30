@@ -42,6 +42,7 @@ def find_best_meeting_point(
     origins,
     candidates,
     get_routes,
+    total_weight=1.0,
     fairness_weight=0.7,
     worst_weight=0.3,
     max_evaluations=None,
@@ -89,6 +90,7 @@ def find_best_meeting_point(
 
         estimated_score = score(
             estimated_times,
+            total_weight=total_weight,
             fairness_weight=fairness_weight,
             worst_weight=worst_weight,
         )
@@ -136,6 +138,7 @@ def find_best_meeting_point(
         # Step 4: Calculate actual weighted score.
         actual_score = score(
             times,
+            total_weight=total_weight,
             fairness_weight=fairness_weight,
             worst_weight=worst_weight,
         )

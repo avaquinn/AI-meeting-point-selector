@@ -21,7 +21,7 @@ Where:
 - **N** = Number of participants
 - **MAD** = Mean Absolute Deviation of travel times
 - **M** = Maximum individual travel time
-- - **α** = Weight controlling total-time fairness
+- **α** = Weight controlling total-time fairness
 - **β** = Weight controlling travel-time fairness
 - **γ** = Weight penalizing the longest travel time
 
@@ -172,6 +172,7 @@ The search behavior can be adjusted using the following parameters:
 
 | Parameter | Default | Description |
 |---|---|---|
+| `total_weight` | `1.0` | Weight applied to cumulative travel time |
 | `fairness_weight` | `0.7` | Weight applied to travel-time MAD |
 | `worst_weight` | `0.3` | Weight applied to the longest travel time |
 | `max_evaluations` | `5` (web app) | Maximum candidates evaluated using actual routing data |
