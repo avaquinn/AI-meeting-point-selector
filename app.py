@@ -123,7 +123,7 @@ def index():
     travels = []
 
     origin_text = ""
-    query = "coffee shops in San Luis Obispo, CA"
+    query = "coffee shops"
 
     if request.method == "POST":
         origin_text = request.form.get("origins", "")
@@ -142,7 +142,19 @@ def index():
                 raise ValueError("Enter a search query.")
 
             origins = [geocode(address) for address in addresses]
-            candidates = find_places(query=query, max_results=10)
+            
+            # Calculate the geographic center of all participants.
+            center = (
+                sum(lat for lat, lng in origins) / len(origins),
+                sum(lng for lat, lng in origins) / len(origins),
+            )
+            
+            # Search for venues around center
+            candidates = find_places(
+                query=query,
+                max_results=10,
+                center=center,
+            )
 
             if not candidates:
                 raise ValueError("No meeting locations found.")

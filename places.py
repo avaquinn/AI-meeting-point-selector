@@ -11,8 +11,7 @@ FIELD_MASK = "places.displayName,places.id,places.location"
 
 load_dotenv()
 
-
-def find_places(query="coffee shops in San Luis Obispo, CA", max_results=10):
+def find_places(query="coffee shops", max_results=10, center=None):
     """
     Search Google Places for candidate meeting locations.
 
@@ -30,6 +29,22 @@ def find_places(query="coffee shops in San Luis Obispo, CA", max_results=10):
             "Copy .env.example to .env and fill it in."
         )
 
+    request_body = {
+        "textQuery": query,
+        "maxResultCount": max_results,
+    }
+
+    if center is not None:
+        request_body["locationBias"] = {
+            "circle": {
+                "center": {
+                    "latitude": center[0],
+                    "longitude": center[1],
+                },
+                "radius": 10000.0,  # 10 km
+            }
+        }
+
     response = requests.post(
         SEARCH_URL,
         headers={
@@ -37,10 +52,7 @@ def find_places(query="coffee shops in San Luis Obispo, CA", max_results=10):
             "X-Goog-Api-Key": api_key,
             "X-Goog-FieldMask": FIELD_MASK,
         },
-        json={
-            "textQuery": query,
-            "maxResultCount": max_results,
-        },
+        json=request_body,
         timeout=15,
     )
 
