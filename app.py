@@ -5,7 +5,7 @@ import requests
 from dotenv import load_dotenv
 from flask import Flask, request, render_template_string
 
-from places import find_places
+from places import get_slo_venues
 from routes import get_routes
 from search import find_best_meeting_point
 
@@ -59,27 +59,8 @@ HTML = """
             <textarea name="origins" rows="5" required
                 placeholder="1 Grand Ave, San Luis Obispo, CA&#10;751 Palm St, San Luis Obispo, CA">{{ origin_text }}</textarea>
 
-            <label>Search query</label>
-            <input name="query" value="{{ query }}" required>
-
-
-
 <label>
-    Total Travel Time Weight (α):
-    <span id="total-value">{{ total_weight }}</span>
-</label>
-<input
-    type="range"
-    name="total_weight"
-    min="0"
-    max="2"
-    step="0.1"
-    value="{{ total_weight }}"
-    oninput="document.getElementById('total-value').textContent = this.value"
->
-
-<label>
-    Fairness Weight (β):
+    Evenness Weight, MAD (α):
     <span id="fairness-value">{{ fairness_weight }}</span>
 </label>
 <input
@@ -94,7 +75,7 @@ HTML = """
 >
 
 <label>
-    Worst-Case Weight (γ):
+    Longest-Trip Weight (β):
     <span id="worst-value">{{ worst_weight }}</span>
 </label>
 <input
@@ -168,25 +149,19 @@ def index():
     travels = []
 
     origin_text = ""
-    query = "coffee shops"
     total_weight = 1.0
-    fairness_weight = 0.7
-    worst_weight = 0.3
+    fairness_weight = 0.0
+    worst_weight = 2.0
 
     if request.method == "POST":
         origin_text = request.form.get("origins", "")
-        query = request.form.get("query", "").strip()
-        
-        total_weight = float(
-            request.form.get("total_weight", 1.0)
-        )
 
         fairness_weight = float(
-            request.form.get("fairness_weight", 0.7)
+            request.form.get("fairness_weight", 0.0)
         )
 
         worst_weight = float(
-            request.form.get("worst_weight", 0.3)
+            request.form.get("worst_weight", 2.0)
         )
 
         addresses = [
@@ -198,23 +173,11 @@ def index():
         try:
             if not 2 <= len(addresses) <= 5:
                 raise ValueError("Enter 2 to 5 starting addresses.")
-            if not query:
-                raise ValueError("Enter a search query.")
 
             origins = [geocode(address) for address in addresses]
-            
-            # Calculate the geographic center of all participants.
-            center = (
-                sum(lat for lat, lng in origins) / len(origins),
-                sum(lng for lat, lng in origins) / len(origins),
-            )
-            
-            # Search for venues around center
-            candidates = find_places(
-                query=query,
-                max_results=10,
-                center=center,
-            )
+
+            # Use the same saved San Luis Obispo venues as the experiment.
+            candidates = get_slo_venues()
 
             if not candidates:
                 raise ValueError("No meeting locations found.")
@@ -246,7 +209,6 @@ def index():
         error=error,
         travels=travels,
         origin_text=origin_text,
-        query=query,
         total_weight=total_weight,
         fairness_weight=fairness_weight,
         worst_weight=worst_weight,

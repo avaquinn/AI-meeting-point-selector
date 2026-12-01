@@ -11,7 +11,7 @@ The goal is to minimize total group travel time while keeping individual travel 
 We use the following weighted objective function:
 
 ```text
-J = αT + β(N × MAD) + γ(N × M)
+J = T + α(N × MAD) + β(N × M)
 ```
 
 Where:
@@ -21,9 +21,8 @@ Where:
 - **N** = Number of participants
 - **MAD** = Mean Absolute Deviation of travel times
 - **M** = Maximum individual travel time
-- **α** = Weight controlling total-time fairness
-- **β** = Weight controlling travel-time fairness
-- **γ** = Weight penalizing the longest travel time
+- **α** = Weight on MAD (evenness)
+- **β** = Weight on the longest trip
 
 The algorithm uses **greedy best-first search** to prioritize candidate meeting locations based on their estimated weighted cost.
 
@@ -160,7 +159,7 @@ deactivate
 ## Usage
 
 1. Enter 2–5 starting addresses, one per line.
-2. Enter a search query (e.g., `coffee shops in San Luis Obispo, CA`).
+2. Candidate venues come from the saved venues.json list of San Luis Obispo coffee shops
 3. Click **Find Meeting Point**.
 4. View the recommended location, weighted score, and individual travel times and distances.
 
