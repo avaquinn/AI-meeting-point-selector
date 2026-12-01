@@ -1,0 +1,56 @@
+{
+  "group_id": "size3_group05",
+  "departure_time": "2026-12-03T01:30:00Z",
+  "times": {
+    "ChIJt9N2CLLx7IAR016oZ8eVOMw": [
+      8.9,
+      7.633333333333334,
+      7.133333333333334
+    ],
+    "ChIJvamuqcLx7IARKiBtNCKV4aU": [
+      15.35,
+      13.45,
+      11.366666666666667
+    ],
+    "ChIJB3OhaQDx7IARWFD8UXlri-U": [
+      12.0,
+      9.8,
+      6.2
+    ],
+    "ChIJ9dGM0hzx7IARZl6Qg3dAMmg": [
+      11.683333333333334,
+      10.366666666666667,
+      4.983333333333333
+    ],
+    "ChIJb-A8YgDx7IARdUEZygrX4yo": [
+      10.0,
+      8.0,
+      2.3333333333333335
+    ],
+    "ChIJt07R_ovx7IARg2VNGZAgkTc": [
+      7.6,
+      6.6,
+      3.816666666666667
+    ],
+    "ChIJdzw4-lHw7IAROl_2YvK64JU": [
+      10.733333333333333,
+      3.6333333333333333,
+      8.35
+    ],
+    "ChIJk2zyxHTx7IARpBO2EMgPpYM": [
+      12.733333333333333,
+      8.666666666666666,
+      4.483333333333333
+    ],
+    "ChIJTRElXmfx7IAR_o2dlbaJ1pw": [
+      10.3,
+      7.383333333333334,
+      2.6333333333333333
+    ],
+    "ChIJe_lwzAPx7IARIr5i4gGZvyA": [
+      11.783333333333333,
+      9.583333333333334,
+      5.366666666666666
+    ]
+  }
+}

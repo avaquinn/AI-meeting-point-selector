@@ -1,0 +1,612 @@
+[
+  {
+    "id": "size2_group01",
+    "size": 2,
+    "members": [
+      {
+        "name": "Laurel & Johnson",
+        "location": [
+          35.2683013,
+          -120.6382606
+        ]
+      },
+      {
+        "name": "French Hospital",
+        "location": [
+          35.2779733,
+          -120.6510532
+        ]
+      }
+    ]
+  },
+  {
+    "id": "size2_group02",
+    "size": 2,
+    "members": [
+      {
+        "name": "Broad & Tank Farm",
+        "location": [
+          35.2468273,
+          -120.6491289
+        ]
+      },
+      {
+        "name": "Laguna Lake Park",
+        "location": [
+          35.2633134,
+          -120.6825368
+        ]
+      }
+    ]
+  },
+  {
+    "id": "size2_group03",
+    "size": 2,
+    "members": [
+      {
+        "name": "Marsh & Broad",
+        "location": [
+          35.2781203,
+          -120.6637999
+        ]
+      },
+      {
+        "name": "Orcutt & Laurel",
+        "location": [
+          35.26140350000001,
+          -120.6435258
+        ]
+      }
+    ]
+  },
+  {
+    "id": "size2_group04",
+    "size": 2,
+    "members": [
+      {
+        "name": "Broad & Tank Farm",
+        "location": [
+          35.2468273,
+          -120.6491289
+        ]
+      },
+      {
+        "name": "Higuera & Prado",
+        "location": [
+          35.2546156,
+          -120.6689995
+        ]
+      }
+    ]
+  },
+  {
+    "id": "size2_group05",
+    "size": 2,
+    "members": [
+      {
+        "name": "Chorro & Lincoln",
+        "location": [
+          35.2851115,
+          -120.6674785
+        ]
+      },
+      {
+        "name": "Sinsheimer Park",
+        "location": [
+          35.2678576,
+          -120.6469467
+        ]
+      }
+    ]
+  },
+  {
+    "id": "size3_group01",
+    "size": 3,
+    "members": [
+      {
+        "name": "Broad & Tank Farm",
+        "location": [
+          35.2468273,
+          -120.6491289
+        ]
+      },
+      {
+        "name": "Higuera & Prado",
+        "location": [
+          35.2546156,
+          -120.6689995
+        ]
+      },
+      {
+        "name": "Madonna Inn",
+        "location": [
+          35.26677859999999,
+          -120.6757085
+        ]
+      }
+    ]
+  },
+  {
+    "id": "size3_group02",
+    "size": 3,
+    "members": [
+      {
+        "name": "Foothill & Santa Rosa",
+        "location": [
+          35.2940614,
+          -120.6678401
+        ]
+      },
+      {
+        "name": "Chorro & Lincoln",
+        "location": [
+          35.2851115,
+          -120.6674785
+        ]
+      },
+      {
+        "name": "Marsh & Broad",
+        "location": [
+          35.2781203,
+          -120.6637999
+        ]
+      }
+    ]
+  },
+  {
+    "id": "size3_group03",
+    "size": 3,
+    "members": [
+      {
+        "name": "Foothill & Patricia",
+        "location": [
+          35.2941524,
+          -120.6835101
+        ]
+      },
+      {
+        "name": "Mission Plaza",
+        "location": [
+          35.2809518,
+          -120.6647115
+        ]
+      },
+      {
+        "name": "Madonna Inn",
+        "location": [
+          35.26677859999999,
+          -120.6757085
+        ]
+      }
+    ]
+  },
+  {
+    "id": "size3_group04",
+    "size": 3,
+    "members": [
+      {
+        "name": "Murray & Santa Rosa",
+        "location": [
+          35.2908263,
+          -120.6668501
+        ]
+      },
+      {
+        "name": "Monterey & California",
+        "location": [
+          35.286074,
+          -120.6545951
+        ]
+      },
+      {
+        "name": "Orcutt & Broad",
+        "location": [
+          35.2612437,
+          -120.6500153
+        ]
+      }
+    ]
+  },
+  {
+    "id": "size3_group05",
+    "size": 3,
+    "members": [
+      {
+        "name": "Cal Poly",
+        "location": [
+          35.3048842,
+          -120.6572573
+        ]
+      },
+      {
+        "name": "Highland & Patricia",
+        "location": [
+          35.2982629,
+          -120.6835144
+        ]
+      },
+      {
+        "name": "Johnson & Lizzie",
+        "location": [
+          35.2789926,
+          -120.6504521
+        ]
+      }
+    ]
+  },
+  {
+    "id": "size4_group01",
+    "size": 4,
+    "members": [
+      {
+        "name": "Grand & Slack",
+        "location": [
+          35.295998,
+          -120.6532113
+        ]
+      },
+      {
+        "name": "Foothill & Santa Rosa",
+        "location": [
+          35.2940614,
+          -120.6678401
+        ]
+      },
+      {
+        "name": "Monterey & California",
+        "location": [
+          35.286074,
+          -120.6545951
+        ]
+      },
+      {
+        "name": "Johnson & Bishop",
+        "location": [
+          35.2742984,
+          -120.646289
+        ]
+      }
+    ]
+  },
+  {
+    "id": "size4_group02",
+    "size": 4,
+    "members": [
+      {
+        "name": "Grand & Slack",
+        "location": [
+          35.295998,
+          -120.6532113
+        ]
+      },
+      {
+        "name": "Highland & Patricia",
+        "location": [
+          35.2982629,
+          -120.6835144
+        ]
+      },
+      {
+        "name": "Johnson & Lizzie",
+        "location": [
+          35.2789926,
+          -120.6504521
+        ]
+      },
+      {
+        "name": "Laguna Lake Park",
+        "location": [
+          35.2633134,
+          -120.6825368
+        ]
+      }
+    ]
+  },
+  {
+    "id": "size4_group03",
+    "size": 4,
+    "members": [
+      {
+        "name": "Cal Poly",
+        "location": [
+          35.3048842,
+          -120.6572573
+        ]
+      },
+      {
+        "name": "Monterey & California",
+        "location": [
+          35.286074,
+          -120.6545951
+        ]
+      },
+      {
+        "name": "Higuera & Tank Farm",
+        "location": [
+          35.2467913,
+          -120.6736709
+        ]
+      },
+      {
+        "name": "LOVR & Prefumo",
+        "location": [
+          35.26354329999999,
+          -120.6983475
+        ]
+      }
+    ]
+  },
+  {
+    "id": "size4_group04",
+    "size": 4,
+    "members": [
+      {
+        "name": "Murray & Santa Rosa",
+        "location": [
+          35.2908263,
+          -120.6668501
+        ]
+      },
+      {
+        "name": "Augusta & Laurel",
+        "location": [
+          35.2668362,
+          -120.6394946
+        ]
+      },
+      {
+        "name": "SLO Airport",
+        "location": [
+          35.2392961,
+          -120.6412909
+        ]
+      },
+      {
+        "name": "Madonna Inn",
+        "location": [
+          35.26677859999999,
+          -120.6757085
+        ]
+      }
+    ]
+  },
+  {
+    "id": "size4_group05",
+    "size": 4,
+    "members": [
+      {
+        "name": "French Hospital",
+        "location": [
+          35.2779733,
+          -120.6510532
+        ]
+      },
+      {
+        "name": "Islay Hill Park",
+        "location": [
+          35.2462609,
+          -120.6236494
+        ]
+      },
+      {
+        "name": "SLO Airport",
+        "location": [
+          35.2392961,
+          -120.6412909
+        ]
+      },
+      {
+        "name": "Madonna & Higuera",
+        "location": [
+          35.2681822,
+          -120.6704386
+        ]
+      }
+    ]
+  },
+  {
+    "id": "size5_group01",
+    "size": 5,
+    "members": [
+      {
+        "name": "Foothill & Santa Rosa",
+        "location": [
+          35.2940614,
+          -120.6678401
+        ]
+      },
+      {
+        "name": "Chorro & Lincoln",
+        "location": [
+          35.2851115,
+          -120.6674785
+        ]
+      },
+      {
+        "name": "Mission Plaza",
+        "location": [
+          35.2809518,
+          -120.6647115
+        ]
+      },
+      {
+        "name": "Islay Hill Park",
+        "location": [
+          35.2462609,
+          -120.6236494
+        ]
+      },
+      {
+        "name": "Madonna & Higuera",
+        "location": [
+          35.2681822,
+          -120.6704386
+        ]
+      }
+    ]
+  },
+  {
+    "id": "size5_group02",
+    "size": 5,
+    "members": [
+      {
+        "name": "Marsh & Broad",
+        "location": [
+          35.2781203,
+          -120.6637999
+        ]
+      },
+      {
+        "name": "Johnson & Lizzie",
+        "location": [
+          35.2789926,
+          -120.6504521
+        ]
+      },
+      {
+        "name": "Augusta & Laurel",
+        "location": [
+          35.2668362,
+          -120.6394946
+        ]
+      },
+      {
+        "name": "Orcutt & Broad",
+        "location": [
+          35.2612437,
+          -120.6500153
+        ]
+      },
+      {
+        "name": "French Hospital",
+        "location": [
+          35.2779733,
+          -120.6510532
+        ]
+      }
+    ]
+  },
+  {
+    "id": "size5_group03",
+    "size": 5,
+    "members": [
+      {
+        "name": "Chorro & Lincoln",
+        "location": [
+          35.2851115,
+          -120.6674785
+        ]
+      },
+      {
+        "name": "Mission Plaza",
+        "location": [
+          35.2809518,
+          -120.6647115
+        ]
+      },
+      {
+        "name": "Laurel & Johnson",
+        "location": [
+          35.2683013,
+          -120.6382606
+        ]
+      },
+      {
+        "name": "French Hospital",
+        "location": [
+          35.2779733,
+          -120.6510532
+        ]
+      },
+      {
+        "name": "SLO Airport",
+        "location": [
+          35.2392961,
+          -120.6412909
+        ]
+      }
+    ]
+  },
+  {
+    "id": "size5_group04",
+    "size": 5,
+    "members": [
+      {
+        "name": "Cal Poly",
+        "location": [
+          35.3048842,
+          -120.6572573
+        ]
+      },
+      {
+        "name": "Grand & Slack",
+        "location": [
+          35.295998,
+          -120.6532113
+        ]
+      },
+      {
+        "name": "Johnson & Lizzie",
+        "location": [
+          35.2789926,
+          -120.6504521
+        ]
+      },
+      {
+        "name": "Madonna & Higuera",
+        "location": [
+          35.2681822,
+          -120.6704386
+        ]
+      },
+      {
+        "name": "LOVR & Prefumo",
+        "location": [
+          35.26354329999999,
+          -120.6983475
+        ]
+      }
+    ]
+  },
+  {
+    "id": "size5_group05",
+    "size": 5,
+    "members": [
+      {
+        "name": "Johnson & Lizzie",
+        "location": [
+          35.2789926,
+          -120.6504521
+        ]
+      },
+      {
+        "name": "Orcutt & Broad",
+        "location": [
+          35.2612437,
+          -120.6500153
+        ]
+      },
+      {
+        "name": "French Hospital",
+        "location": [
+          35.2779733,
+          -120.6510532
+        ]
+      },
+      {
+        "name": "Broad & Tank Farm",
+        "location": [
+          35.2468273,
+          -120.6491289
+        ]
+      },
+      {
+        "name": "Higuera & Tank Farm",
+        "location": [
+          35.2467913,
+          -120.6736709
+        ]
+      }
+    ]
+  }
+]

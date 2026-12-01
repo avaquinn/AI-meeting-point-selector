@@ -3,7 +3,7 @@ import heapq
 from itertools import count
 from math import radians, sin, cos, asin, sqrt
 
-from selector import score
+from selector import score, is_better
 
 
 def haversine_km(a, b):
@@ -101,7 +101,7 @@ def find_best_meeting_point(
         )
 
     best = None
-    best_score = float("inf")
+    best_summary = None
     evaluations = 0
 
     # Step 2: Evaluate candidates in greedy order.
@@ -146,8 +146,15 @@ def find_best_meeting_point(
         print(f"  Actual score: {actual_score:.2f}")
 
         # Step 5: Update best candidate.
-        if actual_score < best_score:
-            best_score = actual_score
+        current = {
+            "id": candidate.get("id") or candidate["name"],
+            "score": actual_score,
+            "total": sum(times),
+            "worst": max(times),
+        }
+
+        if best_summary is None or is_better(current, best_summary):
+            best_summary = current
 
             best = {
                 "candidate": candidate,

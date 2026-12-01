@@ -1,0 +1,92 @@
+[
+  {
+    "name": "Front Porch",
+    "id": "ChIJt9N2CLLx7IAR016oZ8eVOMw",
+    "location": [
+      35.2974424,
+      -120.6610205
+    ],
+    "address": "1468 Foothill Blvd, San Luis Obispo, CA 93405, USA"
+  },
+  {
+    "name": "Twenty South",
+    "id": "ChIJvamuqcLx7IARKiBtNCKV4aU",
+    "location": [
+      35.2478745,
+      -120.67251879999999
+    ],
+    "address": "3845 S Higuera St Ste 114, San Luis Obispo, CA 93401, USA"
+  },
+  {
+    "name": "Buen Dia Coffee",
+    "id": "ChIJB3OhaQDx7IARWFD8UXlri-U",
+    "location": [
+      35.2781276,
+      -120.66705449999999
+    ],
+    "address": "570 Higuera St Ste 190, San Luis Obispo, CA 93401, USA"
+  },
+  {
+    "name": "Scout Coffee",
+    "id": "ChIJ9dGM0hzx7IARZl6Qg3dAMmg",
+    "location": [
+      35.2789822,
+      -120.6629377
+    ],
+    "address": "1130 Garden St, San Luis Obispo, CA 93401, USA"
+  },
+  {
+    "name": "Kaffein Coffee",
+    "id": "ChIJb-A8YgDx7IARdUEZygrX4yo",
+    "location": [
+      35.2840554,
+      -120.6578704
+    ],
+    "address": "1242 Monterey St STE 110, San Luis Obispo, CA 93401, USA"
+  },
+  {
+    "name": "Tiny Caf\u00e9",
+    "id": "ChIJt07R_ovx7IARg2VNGZAgkTc",
+    "location": [
+      35.291168,
+      -120.65957879999999
+    ],
+    "address": "1340 Taft St, San Luis Obispo, CA 93405, USA"
+  },
+  {
+    "name": "SloDoCo Donuts",
+    "id": "ChIJdzw4-lHw7IAROl_2YvK64JU",
+    "location": [
+      35.293565,
+      -120.67211
+    ],
+    "address": "793 Foothill Blvd, San Luis Obispo, CA 93405, USA"
+  },
+  {
+    "name": "Corazon Cafe SLO",
+    "id": "ChIJk2zyxHTx7IARpBO2EMgPpYM",
+    "location": [
+      35.2798319,
+      -120.6625398
+    ],
+    "address": "847 Higuera St, San Luis Obispo, CA 93401, USA"
+  },
+  {
+    "name": "Field Day Coffee",
+    "id": "ChIJTRElXmfx7IAR_o2dlbaJ1pw",
+    "location": [
+      35.2829931,
+      -120.6585747
+    ],
+    "address": "1185 Monterey St, San Luis Obispo, CA 93401, USA"
+  },
+  {
+    "name": "Kreuzberg California",
+    "id": "ChIJe_lwzAPx7IARIr5i4gGZvyA",
+    "location": [
+      35.2785351,
+      -120.6647029
+    ],
+    "address": "685 Higuera St, San Luis Obispo, CA 93401, USA"
+  }
+]
