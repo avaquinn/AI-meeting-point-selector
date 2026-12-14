@@ -39,18 +39,32 @@ The algorithm supports limiting the number of evaluated candidates to reduce API
 
 ```text
 AI-meeting-point-selector/
-├── app.py             # Flask web application
-├── places.py          # Google Places API integration
-├── routes.py          # Google Routes API integration
-├── search.py          # Greedy best-first search
-├── selector.py        # Weighted objective function
-├── tests/             # Test APIs
+├── app.py                  # Flask web application
+├── places.py               # Google Places API integration
+├── routes.py               # Google Routes API integration
+├── search.py               # Greedy best-first search
+├── selector.py             # Weighted scoring and venue selection
+├── experiments/            # Experimental evaluation
+│   ├── __init__.py
+│   ├── build_locations.py  # Generate starting locations
+│   ├── make_groups.py      # Generate experimental groups
+│   ├── collect.py          # Collect route matrices
+│   ├── analyze.py          # Evaluate weight combinations
+│   ├── data/
+│   │   ├── locations.csv   # Starting location coordinates
+│   │   ├── groups.json     # Experimental groups
+│   │   ├── venues.json     # Fixed candidate venues
+│   │   └── matrices/       # Saved travel-time matrices
+│   └── results/
+│       ├── results.csv     # Experimental results
+│       └── tradeoff.png    # Efficiency-fairness tradeoff
+├── tests/
 │   ├── test_places.py
 │   ├── test_routes.py
 │   └── test_geocoding.py
-├── requirements.txt   # Python dependencies
-├── .env.example       # Example environment configuration
-├── .env               # Local API key (not committed)
+├── requirements.txt
+├── .env.example
+├── .env                    # Local API key (not committed)
 ├── .gitignore
 └── README.md
 ```
@@ -79,11 +93,14 @@ Install the dependencies:
 pip install -r requirements.txt
 ```
 
-The application uses:
+The project uses:
 
 - `requests` — HTTP requests to Google APIs
 - `python-dotenv` — Local environment variable management
 - `flask` — Web application framework
+- `pandas` — Experimental data processing and analysis
+- `matplotlib` — Experimental result visualization
+- `pytest` — Automated testing
 
 ### 3. Configure Google Maps APIs
 
@@ -157,11 +174,13 @@ deactivate
 ```
 
 ## Usage
-
 1. Enter 2–5 starting addresses, one per line.
-2. Candidate venues come from the saved venues.json list of San Luis Obispo coffee shops
-3. Click **Find Meeting Point**.
-4. View the recommended location, weighted score, and individual travel times and distances.
+2. Enter a search query for the desired meeting location type (e.g., coffee shops, restaurants, or parks).
+3. Adjust the evenness (α) and longest-trip (β) weights as desired.
+4. Click **Find Meeting Point**.
+5. View the recommended location, weighted score, and individual travel times and distances.
+
+Candidate venues are retrieved dynamically using the Google Places API, with results geographically biased toward the average coordinates of the participants' starting locations.
 
 The current implementation uses driving routes.
 
@@ -172,8 +191,8 @@ The search behavior can be adjusted using the following parameters:
 | Parameter | Default | Description |
 |---|---|---|
 | `total_weight` | `1.0` | Weight applied to cumulative travel time |
-| `fairness_weight` | `0.7` | Weight applied to travel-time MAD |
-| `worst_weight` | `0.3` | Weight applied to the longest travel time |
+| `fairness_weight` (α) | `0.7` | Weight applied to travel-time MAD |
+| `worst_weight` (β) | `0.3` | Weight applied to the longest travel time |
 | `max_evaluations` | `10` (web app) | Maximum candidates evaluated using actual routing data |
 | `max_results` | `10` | Maximum venues requested from Places API |
 
