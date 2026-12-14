@@ -5,7 +5,7 @@ import requests
 from dotenv import load_dotenv
 from flask import Flask, request, render_template_string
 
-from places import get_slo_venues
+from places import find_places
 from routes import get_routes
 from search import find_best_meeting_point
 
@@ -58,10 +58,17 @@ HTML = """
             <label>Starting addresses (one per line)</label>
             <textarea name="origins" rows="5" required
                 placeholder="1 Grand Ave, San Luis Obispo, CA&#10;751 Palm St, San Luis Obispo, CA">{{ origin_text }}</textarea>
-
-<label>
-    Evenness Weight, MAD (α):
-    <span id="fairness-value">{{ fairness_weight }}</span>
+        <label>Meeting location search</label>
+        <input
+            type="text"
+            name="query"
+            value="{{ query }}"
+            placeholder="Coffee shops"
+        required
+        >
+        <label>
+            Evenness Weight, MAD (α):
+             <span id="fairness-value">{{ fairness_weight }}</span>
 </label>
 <input
     type="range"
@@ -149,19 +156,22 @@ def index():
     travels = []
 
     origin_text = ""
+    query = "coffee shops"
     total_weight = 1.0
-    fairness_weight = 0.0
-    worst_weight = 2.0
+    fairness_weight = 0.7
+    worst_weight = 0.3
 
     if request.method == "POST":
         origin_text = request.form.get("origins", "")
+        query = request.form.get("query", "").strip()
+
 
         fairness_weight = float(
-            request.form.get("fairness_weight", 0.0)
+            request.form.get("fairness_weight", 0.7)
         )
 
         worst_weight = float(
-            request.form.get("worst_weight", 2.0)
+            request.form.get("worst_weight", 0.3)
         )
 
         addresses = [
@@ -176,8 +186,17 @@ def index():
 
             origins = [geocode(address) for address in addresses]
 
-            # Use the same saved San Luis Obispo venues as the experiment.
-            candidates = get_slo_venues()
+            # Find candidate venues
+            center = (
+                sum(origin[0] for origin in origins) / len(origins),
+                sum(origin[1] for origin in origins) / len(origins),
+            )
+
+            candidates = find_places(
+                query=query,
+                max_results=10,
+                center=center,
+            )
 
             if not candidates:
                 raise ValueError("No meeting locations found.")
@@ -209,6 +228,7 @@ def index():
         error=error,
         travels=travels,
         origin_text=origin_text,
+        query=query,
         total_weight=total_weight,
         fairness_weight=fairness_weight,
         worst_weight=worst_weight,
