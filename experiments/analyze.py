@@ -16,8 +16,8 @@ MAX_TOTAL_INCREASE = 10         # percent of extra total travel we accept
 # 1. Load the saved route matrices and pick a venue with every method
 rows = []
 
-for name in sorted(os.listdir("matrices")):
-    f = open("matrices/" + name)
+for name in sorted(os.listdir("experiments/data/matrices")):
+    f = open("experiments/data/matrices/" + name)
     matrix = json.loads(f.read())
     f.close()
     times = matrix["times"]
@@ -48,7 +48,7 @@ for name in sorted(os.listdir("matrices")):
 
 # Save every row so we can look up individual groups later.
 df = pd.DataFrame(rows)
-df.to_csv("results.csv", index=False)
+df.to_csv("experiments/results/results.csv", index=False)
 
 
 # 2. Average each method over all groups
@@ -96,6 +96,6 @@ plt.xlabel("Extra total travel vs. min-sum (%)")
 plt.ylabel("Shorter longest trip vs. min-sum (%)")
 plt.title("Efficiency vs. fairness across weight settings")
 plt.legend()
-plt.savefig("tradeoff.png", dpi=150)
+plt.savefig("experiments/results/tradeoff.png", dpi=150)
 
 print("\nSaved results.csv and tradeoff.png")

@@ -11,9 +11,9 @@ from routes import get_route_matrix
 DEPARTURE_TIME = "2026-12-03T01:30:00Z"
 LIMIT = None
 
-venues = get_slo_venues()   # loads venues.json
+venues = get_slo_venues(path="experiments/data/venues.json")   # loads venues.json
 
-f = open("groups.json")
+f = open("experiments/data/groups.json")
 groups = json.loads(f.read())
 f.close()
 
@@ -21,7 +21,7 @@ if LIMIT is not None:
     groups = groups[:LIMIT]
 
 for group in groups:
-    path = "matrices/" + group["id"] + ".json"
+    path = "experiments/data/matrices/" + group["id"] + ".json"
 
     # Skip groups we already collected.
     if os.path.exists(path):

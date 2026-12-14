@@ -10,7 +10,7 @@ GROUPS_PER_SIZE = 5
 
 # Load the 30 starting locations.
 locations = []
-f = open("locations.csv")
+f = open("experiments/data/locations.csv")
 for row in csv.DictReader(f):
     locations.append({
         "name": row["name"],
@@ -40,7 +40,7 @@ for size in [2, 3, 4, 5]:
         })
         number += 1
 
-f = open("groups.json", "w")
+f = open("experiments/data/groups.json", "w")
 f.write(json.dumps(groups, indent=2))
 f.close()
 

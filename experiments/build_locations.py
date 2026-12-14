@@ -56,7 +56,7 @@ for name, address in LOCATIONS:
     print(f"{name}: {lat:.5f}, {lng:.5f}")
     rows.append([name, lat, lng])
 
-f = open("locations.csv", "w", newline="")
+f = open("experiments/data/locations.csv", "w", newline="")
 writer = csv.writer(f)
 writer.writerow(["name", "lat", "lng"])
 writer.writerows(rows)
